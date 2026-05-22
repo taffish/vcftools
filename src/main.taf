@@ -1,0 +1,2 @@
+<taf-app:container:ghcr.io/taffish/vcftools:0.1.17-r1>
+vcftools ::*ARGV*::
