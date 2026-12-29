@@ -1,30 +1,33 @@
-# vcftools
+# VCFtools
 
-TAFFISH wrapper for VCFtools, a C++ and Perl toolkit for working with VCF and
-BCF variant files.
+VCFtools filters and compares variant datasets in VCF or BCF format and reports summary statistics.
 
-## Package identity
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-- name: `vcftools`
-- command: `taf-vcftools`
-- TAFFISH version: `0.1.17-r1`
-- kind: `tool`
-- container image: `ghcr.io/taffish/vcftools:0.1.17-r1`
-- upstream: VCFtools `v0.1.17`
-- runtime version: `VCFtools (0.1.17)`
-- upstream license: LGPL-3.0-only
+**TAFFISH Tool** · `vcftools` · `0.1.17-r1` · [Upstream](https://vcftools.github.io/) · [TAFFISH Hub](https://taffish.github.io/en/apps/vcftools/0.1.17-r1/)
 
-## What is packaged
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
-This app builds VCFtools from the official `vcftools/vcftools` `v0.1.17` tag.
-The image includes the main `vcftools` binary and the upstream-installed Perl
-helper commands such as `vcf-validator`, `vcf-stats`, `vcf-query`, `vcf-sort`,
-`vcf-compare`, `vcf-merge`, `vcf-isec`, `vcf-consensus`, `fill-an-ac`,
-`fill-aa`, and `fill-ref-md5`.
+## Installation
 
-The build enables the optional LAPACK-backed PCA feature. Runtime helper tools
-include Perl, gzip/gunzip, GNU sort, bgzip/tabix, samtools faidx, md5sum, and
-gnuplot for the helper paths that call them.
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
+
+```sh
+taf update
+taf install vcftools 0.1.17-r1
+```
+
+## Quick Start
+
+Use an uncompressed `input.vcf` and reserve the `depth` output prefix.
+
+```sh
+taf-vcftools-v0.1.17-r1 vcftools --vcf input.vcf --site-mean-depth --out depth
+```
+
+Check per-site mean depth in `depth.ldepth.mean`.
 
 ## Usage
 
@@ -50,7 +53,7 @@ taf-vcftools tabix -p vcf sorted.vcf.gz
 taf-vcftools vcf-compare sorted.vcf.gz other.vcf.gz > compare.txt
 ```
 
-## Common workflows
+### Common workflows
 
 ```sh
 # Allele counts and frequencies
@@ -75,7 +78,61 @@ taf-vcftools tabix -p vcf cohort.sorted.vcf.gz
 taf-vcftools vcf-query -f '%CHROM\t%POS\t%REF\t%ALT\n' cohort.sorted.vcf.gz
 ```
 
-## Notes and boundaries
+### TAFFISH help
+
+```sh
+taf-vcftools-v0.1.17-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/vcftools/0.1.17-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+VCFtools accepts plain or gzip-compressed VCF. Region-aware helpers generally expect a block-gzipped VCF with a tabix index. Most output filenames use the selected prefix or default to `out.*` in the working directory.
+
+## Technical Details
+
+Release: [v0.1.17-r1](https://github.com/taffish/vcftools/tree/v0.1.17-r1) · [Package manifest](https://github.com/taffish/vcftools/blob/cf79aa073f41783a19a205291650f4318a5b84d3/taffish.toml) · Image: `ghcr.io/taffish/vcftools:0.1.17-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for VCFtools, a C++ and Perl toolkit for working with VCF and
+BCF variant files.
+
+</details>
+
+<details>
+<summary>Package identity</summary>
+
+- name: `vcftools`
+- command: `taf-vcftools`
+- TAFFISH version: `0.1.17-r1`
+- kind: `tool`
+- container image: `ghcr.io/taffish/vcftools:0.1.17-r1`
+- upstream: VCFtools `v0.1.17`
+- runtime version: `VCFtools (0.1.17)`
+- upstream license: LGPL-3.0-only
+
+</details>
+
+<details>
+<summary>What is packaged</summary>
+
+This app builds VCFtools from the official `vcftools/vcftools` `v0.1.17` tag.
+The image includes the main `vcftools` binary and the upstream-installed Perl
+helper commands such as `vcf-validator`, `vcf-stats`, `vcf-query`, `vcf-sort`,
+`vcf-compare`, `vcf-merge`, `vcf-isec`, `vcf-consensus`, `fill-an-ac`,
+`fill-aa`, and `fill-ref-md5`.
+
+The build enables the optional LAPACK-backed PCA feature. Runtime helper tools
+include Perl, gzip/gunzip, GNU sort, bgzip/tabix, samtools faidx, md5sum, and
+gnuplot for the helper paths that call them.
+
+</details>
+
+<details>
+<summary>Notes and boundaries</summary>
 
 - VCFtools writes most result files using the `--out` prefix. Without `--out`,
   upstream defaults to `out.*` in the current working directory.
@@ -90,7 +147,15 @@ taf-vcftools vcf-query -f '%CHROM\t%POS\t%REF\t%ALT\n' cohort.sorted.vcf.gz
 - Reference genomes, population panels, annotation databases, PLINK, and
   BCFtools are not bundled.
 
-## Upstream
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: LGPL-3.0-only.
+
+### Upstream
 
 - homepage: <https://vcftools.github.io/>
 - source: <https://github.com/vcftools/vcftools>
@@ -98,3 +163,7 @@ taf-vcftools vcf-query -f '%CHROM\t%POS\t%REF\t%ALT\n' cohort.sorted.vcf.gz
 - citation: Danecek et al. 2011, The Variant Call Format and VCFtools
 - DOI: `10.1093/bioinformatics/btr330`
 - PMID: `21653522`
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
