@@ -8,6 +8,16 @@ VCFtools filters and compares variant datasets in VCF or BCF format and reports 
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**VCFtools 0.1.17** runs as `vcftools`. To select a helper, give its name directly after the launcher.
+
+- **Inspect and compare** — `vcf-validator`, `vcf-query`, `vcf-stats`, `vcf-indel-stats`, `vcf-tstv`, `vcf-compare` and `vcf-contrast`.
+- **Select and combine** — `vcf-subset`, `vcf-isec`, `vcf-merge`, `vcf-concat`, `vcf-phased-join` and `vcf-shuffle-cols`.
+- **Sort and convert** — `vcf-sort`, `vcf-convert`, `vcf-to-tab`, `vcf-consensus`, `vcf-fix-newlines` and `vcf-fix-ploidy`.
+- **Annotate** — `vcf-annotate`, `fill-aa`, `fill-an-ac`, `fill-fs` and `fill-ref-md5`. Some helpers need reference files.
+- **Compressed and indexed files** — `bgzip`, `tabix` and `samtools`.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
