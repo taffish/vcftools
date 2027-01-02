@@ -2,9 +2,14 @@
 
 VCFtools filters and compares variant datasets in VCF or BCF format and reports summary statistics.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+VCFtools is developed by the [VCFtools project](https://vcftools.github.io/). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `vcftools` · `0.1.17-r1` · [Upstream](https://vcftools.github.io/) · [TAFFISH Hub](https://taffish.github.io/en/apps/vcftools/0.1.17-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `vcftools` · `0.1.17-r1`
+
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/vcftools/0.1.17-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/vcftools) and [GHCR](https://github.com/taffish/vcftools/pkgs/container/vcftools).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
